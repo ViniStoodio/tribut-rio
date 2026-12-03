@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="charter">
+  <title>Simulado CESPE/CEBRASPE — Direito Financeiro e Direito Tributário</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Shared semantic & derived tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      --positive-bg: color-mix(in srgb, var(--positive) 9%, var(--surface-container-low));
+      --error-bg: color-mix(in srgb, var(--error) 8%, var(--surface-container-low));
+      --warning-bg: color-mix(in srgb, var(--tertiary) 9%, var(--surface-container-low));
+      --title-brass: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --title-lede: color-mix(in srgb, var(--on-primary) 80%, var(--primary));
+      --title-hairline: color-mix(in srgb, var(--outline) 35%, var(--primary));
+      --primary-hover: color-mix(in srgb, var(--primary) 84%, var(--on-surface));
+      --outline-btn-hover: color-mix(in srgb, var(--primary-container) 65%, var(--surface-container-low));
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Title Band (Charter Treatment #1 & #2) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+      border-bottom: 3px solid var(--outline);
+    }
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--title-brass);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-sm) 0;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--title-hairline);
+    }
+    .title-band .lede {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      color: var(--title-lede);
+      max-width: 72ch;
+      margin: 0 0 var(--space-md) 0;
+    }
+    .rule-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-primary);
+    }
+    .rule-strip-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .rule-strip-item strong {
+      color: var(--title-brass);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* Main Asymmetric Workspace */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(290px, 340px);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: start;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Summary Figures Band (spanning full width above or inside main flow) */
+    .figures-band {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.625rem, 1.35rem + 0.8vw, 2.125rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+    .figure-value.is-positive { color: var(--secondary); }
+    .figure-value.is-negative { color: var(--error); }
+    .figure-delta {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+    .figure-delta.is-positive { color: var(--secondary); }
+    .figure-delta.is-negative { color: var(--error); }
+    .figure-delta.is-neutral { color: var(--on-surface-variant); font-weight: 500; }
+
+    /* Left Main Column */
+    .exam-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Section Head (Charter Treatment #5) */
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Filter Row with Always-Visible Labels */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .charter-select {
+      appearance: none;
+      background-color: var(--surface-container-low);
+      background-image: linear-gradient(45deg, transparent 50%, var(--on-surface) 50%),
+                        linear-gradient(135deg, var(--on-surface) 50%, transparent 50%);
+      background-position: calc(100% - 16px) center, calc(100% - 11px) center;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      padding: 0.625rem 2.25rem 0.625rem 0.75rem;
+      min-height: 44px;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .charter-select:hover {
+      border-color: var(--outline);
+    }
+    .charter-select:focus-visible {
+      border-color: var(--primary);
+    }
+
+    /* Diagnostic Breakdown Table (Post-submission) */
+    .diagnostic-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: none;
+      animation: fadeDrift var(--dur-short) var(--ease-out);
+    }
+    .diagnostic-panel.is-visible {
+      display: block;
+    }
+    .diagnostic-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .diagnostic-header h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .formula-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums lining-nums;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+    .charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .charter-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-sm);
+      text-align: left;
+      border-bottom: var(--hairline);
+    }
+    .charter-table thead th.num,
+    .charter-table tbody td.num,
+    .charter-table tfoot td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    .charter-table tbody td {
+      padding: var(--space-sm);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+    }
+    .charter-table tfoot td {
+      padding: var(--space-sm);
+      border-top: var(--brass-rule);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .cell-pos { color: var(--secondary); font-weight: 600; }
+    .cell-neg { color: var(--error); font-weight: 600; }
+
+    /* Question Cards */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .question-card.state-correct {
+      border-top-color: var(--secondary);
+    }
+    .question-card.state-wrong {
+      border-top-color: var(--error);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .question-id-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .question-number {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--primary);
+    }
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.125rem 0.5rem;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: transparent;
+    }
+    .status-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded);
+      padding: 0.1875rem 0.5rem;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    .status-stamp.is-pending {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .status-stamp.is-marked {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .status-stamp.is-correct {
+      background: var(--positive-bg);
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+    }
+    .status-stamp.is-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .status-stamp.is-blank {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .question-statement {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      color: var(--on-surface);
+      max-width: 68ch;
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Answer Controls */
+    .answer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .choice-btn {
+      min-height: 44px;
+      padding: 0.5rem 1.125rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--outline-btn-hover);
+      border-color: var(--primary);
+    }
+    .choice-btn:disabled {
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .choice-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 -2px 0 var(--outline);
+    }
+    .choice-btn.is-selected:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .choice-btn.is-clear {
+      border-style: dashed;
+      border-color: var(--outline);
+      color: var(--on-surface-variant);
+      background: transparent;
+      font-weight: 500;
+    }
+    .choice-btn.is-clear:hover:not(:disabled) {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-style: solid;
+    }
+    .choice-btn.is-clear.is-active-blank {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-style: solid;
+      border-color: var(--outline);
+    }
+
+    /* Post-submit visual cues on choice buttons */
+    .choice-btn.eval-correct-choice {
+      background: var(--positive-bg);
+      color: var(--secondary);
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+    .choice-btn.eval-wrong-choice {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+
+    /* Gabarito Comentado Box */
+    .commentary-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border-left: 3px solid var(--outline);
+      border-top: var(--hairline);
+      border-radius: var(--rounded);
+      animation: fadeDrift var(--dur-short) var(--ease-out);
+    }
+    .commentary-box.is-correct {
+      border-left-color: var(--secondary);
+      background: var(--positive-bg);
+    }
+    .commentary-box.is-wrong {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+    }
+    .commentary-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .commentary-verdict {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .commentary-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .commentary-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    /* Sidebar Panel (Always Accessible — never hidden on mobile) */
+    .control-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .panel-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .panel-subtitle {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+      line-height: 1.45;
+    }
+
+    /* 20-Item Answer Sheet Grid */
+    .answer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .grid-cell {
+      min-height: 44px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums lining-nums;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.15;
+      padding: 0.25rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .grid-cell:hover {
+      border-color: var(--primary);
+      background: var(--outline-btn-hover);
+    }
+    .grid-cell-mark {
+      font-size: 0.6875rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .grid-cell.is-marked {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .grid-cell.is-marked .grid-cell-mark {
+      color: var(--primary);
+    }
+    .grid-cell.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .grid-cell.is-correct .grid-cell-mark { color: var(--secondary); }
+    .grid-cell.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .grid-cell.is-wrong .grid-cell-mark { color: var(--error); }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    /* Action Buttons */
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .btn-primary {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.625rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.625rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--outline-btn-hover);
+    }
+    .btn-secondary.is-armed {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .inline-status-msg {
+      margin-top: var(--space-sm);
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      color: var(--tertiary);
+      min-height: 1.2em;
+    }
+
+    /* Rules & Sources Note */
+    .scoring-rules-box {
+      background: var(--surface-container);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .scoring-rules-box h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .scoring-rules-box ul {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+    .scoring-rules-box li + li {
+      margin-top: var(--space-xs);
+    }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      text-align: left;
+    }
+    .empty-state h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .empty-state p {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+    }
+
+    .sources-footer {
+      grid-column: 1 / -1;
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .icon-sm {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    @keyframes fadeDrift {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+      .control-panel {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .title-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+      }
+      .question-card, .panel-card {
+        padding: var(--space-md);
+      }
+      .answer-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .answer-actions .choice-btn.is-clear {
+        grid-column: 1 / -1;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="title-band">
+    <div class="title-band-inner">
+      <p class="title-kicker">Caderno de Estudos · Padrão CESPE / CEBRASPE</p>
+      <h1>Simulado de Direito Financeiro e Direito Tributário</h1>
+      <p class="lede">
+        20 assertivas objetivas de julgamento (Certo ou Errado) sobre receitas originárias e derivadas, distinção entre taxa e preço público, conceito legal de tributo e espécies tributárias, com penalização oficial e gabarito comentado.
+      </p>
+      <div class="rule-strip" aria-label="Critérios oficiais de pontuação">
+        <span class="rule-strip-item"><strong>+1,00</strong> Acerto</span>
+        <span class="rule-strip-item"><strong>&minus;1,00</strong> Erro (penalização)</span>
+        <span class="rule-strip-item"><strong>0,00</strong> Em branco</span>
+        <span class="rule-strip-item"><strong>&minus;20 a +20</strong> Escala de nota</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- Top Statement Figures (Live Progress before submit, Official Scoreboard after submit) -->
+    <section class="figures-band" aria-label="Indicadores do simulado" id="figures-band">
+      <div class="figure-card">
+        <span class="figure-label" id="fig-1-label">Questões marcadas</span>
+        <span class="figure-value" id="fig-1-value">0 / 20</span>
+        <span class="figure-delta is-neutral" id="fig-1-delta">Nenhuma assertiva respondida</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label" id="fig-2-label">Marcadas “Certo”</span>
+        <span class="figure-value" id="fig-2-value">0</span>
+        <span class="figure-delta is-neutral" id="fig-2-delta">Aguardando finalização</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label" id="fig-3-label">Marcadas “Errado”</span>
+        <span class="figure-value" id="fig-3-value">0</span>
+        <span class="figure-delta is-neutral" id="fig-3-delta">Aguardando finalização</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label" id="fig-4-label">Em branco</span>
+        <span class="figure-value" id="fig-4-value">20</span>
+        <span class="figure-delta is-neutral" id="fig-4-delta">Sem penalização (0 pt)</span>
+      </div>
+    </section>
+
+    <!-- Primary Exam & Commentary Column -->
+    <section class="exam-column" aria-label="Caderno de questões">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker" id="section-kicker">Prova Objetiva · 20 Assertivas</p>
+          <h2 class="section-title" id="section-title">Julgue os itens a seguir como Certo ou Errado</h2>
+        </div>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="filter-bar">
+        <div class="field-group">
+          <label class="field-label" for="topic-filter">Filtrar por bloco temático</label>
+          <select class="charter-select" id="topic-filter" onchange="setTopicFilter(this.value)">
+            <option value="all">Todos os blocos (20 questões)</option>
+            <option value="Bloco I">Bloco I — Receitas Originárias e Derivadas (01–05)</option>
+            <option value="Bloco II">Bloco II — Taxa vs. Preço Público (06–10)</option>
+            <option value="Bloco III">Bloco III — Conceito de Tributo (11–15)</option>
+            <option value="Bloco IV">Bloco IV — Classificações e Espécies (16–20)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="status-filter">Filtrar por situação da resposta</label>
+          <select class="charter-select" id="status-filter" onchange="setStatusFilter(this.value)">
+            <option value="all">Todas as questões</option>
+            <option value="answered">Respondidas</option>
+            <option value="blank">Em branco</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Post-Submission Diagnostic Breakdown Table -->
+      <div class="diagnostic-panel" id="diagnostic-panel" aria-live="polite">
+        <div class="diagnostic-header">
+          <h3>Demonstrativo Detalhado por Bloco Temático</h3>
+          <span class="formula-readout" id="formula-readout">Nota líquida = Acertos (+1) &minus; Erros (&minus;1)</span>
+        </div>
+        <div class="table-scroll">
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th>Bloco Temático</th>
+                <th class="num">Acertos (+1)</th>
+                <th class="num">Erros (&minus;1)</th>
+                <th class="num">Em Branco (0)</th>
+                <th class="num">Saldo Líquido</th>
+              </tr>
+            </thead>
+            <tbody id="diagnostic-tbody"></tbody>
+            <tfoot id="diagnostic-tfoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Questions Container -->
+      <div class="questions-list" id="questions-list"></div>
+    </section>
+
+    <!-- Control & Answer Sheet Column -->
+    <section class="control-panel" aria-label="Cartão de respostas e controles">
+      <div class="panel-card">
+        <h3 class="panel-title">Cartão de Respostas</h3>
+        <p class="panel-subtitle" id="panel-subtitle">
+          Clique em qualquer número para navegar até o item. Itens sem marcação valem 0 ponto na apuração final.
+        </p>
+
+        <div class="answer-grid" id="answer-grid" role="navigation" aria-label="Navegação rápida das 20 questões"></div>
+
+        <div class="legend-row" id="grid-legend">
+          <span><strong>C</strong> Certo</span>
+          <span><strong>E</strong> Errado</span>
+          <span><strong>&mdash;</strong> Em branco</span>
+        </div>
+
+        <div class="action-stack">
+          <button type="button" class="btn-primary" id="btn-submit" onclick="submitExam()">
+            <i data-lucide="check-square" class="icon-sm" aria-hidden="true"></i>
+            <span id="btn-submit-label">Finalizar Simulado e Calcular Nota</span>
+          </button>
+
+          <button type="button" class="btn-secondary" id="btn-export" onclick="exportResults()" style="display: none;">
+            <i data-lucide="download" class="icon-sm" aria-hidden="true"></i>
+            <span>Exportar Resultado e Gabarito (.txt)</span>
+          </button>
+
+          <button type="button" class="btn-secondary" id="btn-reset" onclick="handleResetClick(this)">
+            <i data-lucide="rotate-ccw" class="icon-sm" aria-hidden="true"></i>
+            <span id="btn-reset-label">Limpar e Reiniciar Simulado</span>
+          </button>
+        </div>
+        <p class="inline-status-msg" id="action-status-msg" aria-live="polite"></p>
+      </div>
+
+      <div class="scoring-rules-box">
+        <h4>Regra Oficial CESPE / CEBRASPE</h4>
+        <ul>
+          <li><strong>Resposta correta (+1 ponto):</strong> sua marcação coincide com o gabarito oficial.</li>
+          <li><strong>Resposta errada (&minus;1 ponto):</strong> sua marcação diverge do gabarito oficial, anulando um acerto.</li>
+          <li><strong>Em branco (0 ponto):</strong> questão não marcada ou limpa via botão &ldquo;Deixar em Branco / Limpar&rdquo;.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <strong>Fontes do caderno:</strong> Programa de Aprendizagem de Direito Tributário II (Prof. Washington Luiz Ferreira Dias Lopes, Faculdade de Ciências Jurídicas de Diamantina) e material didático das Aulas 01–12, fundamentado em Luís Eduardo Schoueri (<em>Direito Tributário</em>, 15ª ed., 2026), Código Tributário Nacional, Constituição Federal de 1988, Lei nº 4.320/1964, Lei nº 11.445/2007 e jurisprudência do STF e STJ.
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        block: `Bloco I`,
+        topic: `Direito Financeiro · Receitas Públicas`,
+        statement: `Sob a ótica do Direito Financeiro, a definitividade do ingresso é requisito indispensável para a caracterização de uma receita pública, razão pela qual os empréstimos compulsórios, por serem restituíveis ao contribuinte, não integram o conceito de receita pública.`,
+        answer: `E`,
+        source: `Aulas 03–04 (Lei nº 4.320/1964, arts. 3º e 57)`,
+        commentary: `Errado. Para o Direito Financeiro brasileiro (Lei nº 4.320/1964, arts. 3º e 57), o termo “receita” abrange também os ingressos provenientes de operações de crédito. Portanto, a definitividade não é requisito das receitas públicas, e a restituibilidade característica dos empréstimos compulsórios não os exclui da categoria de receita pública nem de tributo.`
+      },
+      {
+        id: 2,
+        block: `Bloco I`,
+        topic: `Direito Financeiro · CFEM`,
+        statement: `A Compensação Financeira pela Exploração de Recursos Minerais (CFEM), prevista no art. 20, § 1º, da Constituição Federal, possui natureza de receita pública originária — e não de tributo —, ainda que a legislação ordinária empregue expressões típicas do Direito Tributário, como “fato gerador” e “lançamento”, ou adote o faturamento como base de cálculo.`,
+        answer: `C`,
+        source: `Aulas 03–04 e 09–12 (CF, art. 20, § 1º; Lei nº 7.990/1989)`,
+        commentary: `Certo. A CFEM remunera ou compensa a exploração de patrimônio público pertencente à União (art. 20 da CF), caracterizando receita originária patrimonial (com feição indenizatória, segundo Regina Helena Costa), e não tributo. O que define a natureza jurídica de um instituto é seu regime constitucional, e não a terminologia adotada pelo legislador ordinário.`
+      },
+      {
+        id: 3,
+        block: `Bloco I`,
+        topic: `Direito Financeiro · Bens Dominicais`,
+        statement: `A denominada “taxa de ocupação de terreno de marinha” enquadra-se juridicamente na espécie tributária taxa de serviço público, uma vez que é cobrada pela União em razão da disponibilização de área litorânea ao particular.`,
+        answer: `E`,
+        source: `Aulas 03–04 (Jurisprudência do TRF da 4ª Região)`,
+        commentary: `Errado. Conforme entendimento do TRF-4 citado no material, apesar do nome “taxa”, a cobrança pela ocupação de terreno de marinha não decorre de poder de polícia nem de serviço público específico e divisível. Trata-se de retribuição contratual ou dominical pelo uso de bem público da União (aproximando-se de locação ou enfiteuse), configurando receita originária de natureza não tributária.`
+      },
+      {
+        id: 4,
+        block: `Bloco I`,
+        topic: `Tributário · Selos de Controle do IPI`,
+        statement: `Segundo entendimento consolidado pelo Supremo Tribunal Federal e pela 1ª Seção do Superior Tribunal de Justiça em recurso repetitivo, o ressarcimento prévio de custos pelo fornecimento de selos de controle quantitativo do IPI possui natureza tributária de taxa de poder de polícia, em razão da compulsoriedade legal de sua aquisição.`,
+        answer: `C`,
+        source: `Aulas 03–04 (STF; STJ 1ª Seção; Decreto-lei nº 1.437/1975)`,
+        commentary: `Certo. Embora o TRF-4 tenha inicialmente considerado o valor como receita originária ligada ao monopólio da Casa da Moeda, tanto o STF quanto a 1ª Seção do STJ (em recurso repetitivo) reconheceram que a aquisição compulsória dos selos de controle do IPI imposta por lei configura taxa de poder de polícia, sendo inexigível quando instituída por norma infralegal.`
+      },
+      {
+        id: 5,
+        block: `Bloco I`,
+        topic: `Direito Financeiro · Classificação das Receitas`,
+        statement: `Enquanto as receitas originárias decorrem da exploração do patrimônio estatal ou da atuação do Estado como agente econômico no mercado — gerando acréscimo de riqueza por atividade própria —, as receitas derivadas pressupõem a transferência compulsória ao Estado de riqueza originariamente produzida por terceiros.`,
+        answer: `C`,
+        source: `Aulas 03–04 e 09–12 (Receitas Originárias vs. Derivadas)`,
+        commentary: `Certo. Essa é a distinção clássica entre receitas originárias (preços públicos, juros, royalties, lucros de estatais e loterias) e receitas derivadas (tributos e multas). Nas receitas derivadas, o Estado não gera riqueza nova nem explora patrimônio próprio, mas transfere para si parcela da riqueza produzida pelos particulares.`
+      },
+      {
+        id: 6,
+        block: `Bloco II`,
+        topic: `Taxa vs. Preço Público · Critérios`,
+        statement: `O caráter contraprestacional é critério suficiente para distinguir os preços públicos das taxas, visto que apenas os preços públicos correspondem a uma contrapartida econômica por atuação estatal específica, ao passo que os tributos prescindem de qualquer contraprestação.`,
+        answer: `E`,
+        source: `Aulas 03–04 (Taxa e Preço Público)`,
+        commentary: `Errado. O caráter contraprestacional é insuficiente para diferenciar taxas de preços públicos porque a taxa é espécie tributária que também possui feição contraprestacional (vinculada ao exercício do poder de polícia ou à prestação efetiva ou potencial de serviço público). A distinção exige critérios como compulsoriedade legal, essencialidade do serviço, vantagem econômica e presença do mercado.`
+      },
+      {
+        id: 7,
+        block: `Bloco II`,
+        topic: `Taxa vs. Preço Público · Regime Jurídico`,
+        statement: `A distinção entre taxa e preço público produz relevantes efeitos práticos no ordenamento brasileiro: a cobrança ou majoração de taxa submete-se ao princípio constitucional da anterioridade e goza de preferência falimentar sobre créditos quirografários, prerrogativas inaplicáveis aos preços públicos.`,
+        answer: `C`,
+        source: `Aulas 03–04 (Regime Tributário vs. Contratual)`,
+        commentary: `Certo. Por ter natureza tributária, a taxa submete-se à rigidez do regime jurídico tributário (legalidade estrita, anterioridade — exigindo lapso temporal entre a lei e a cobrança — e privilégios na falência frente aos créditos quirografários). Já o preço público não é crédito tributário, podendo ser exigido de imediato conforme contrato.`
+      },
+      {
+        id: 8,
+        block: `Bloco II`,
+        topic: `Taxa vs. Preço Público · Essencialidade`,
+        statement: `Nos serviços públicos essenciais remunerados por taxa — assim como nas custas e emolumentos judiciais —, a inadimplência do contribuinte não autoriza o Estado a interromper ou recusar a prestação do serviço, diferentemente do que ocorre nos serviços remunerados por preço público.`,
+        answer: `C`,
+        source: `Aulas 03–04 (Brandão Machado; Min. Moreira Alves no STF)`,
+        commentary: `Certo. Serviços essenciais custeados por taxa atendem ao interesse da coletividade (como coleta de lixo ou acesso à Justiça) e não podem ser suspensos pelo inadimplemento do particular, cabendo ao Estado cobrar seus créditos pelos meios próprios. No preço público, por sua natureza contratual, a falta de pagamento permite ao prestador recusar o fornecimento.`
+      },
+      {
+        id: 9,
+        block: `Bloco II`,
+        topic: `Taxa vs. Preço Público · Pedágio e STF`,
+        statement: `No julgamento definitivo da ADI 800, o Plenário do Supremo Tribunal Federal decidiu que o pedágio cobrado pela efetiva utilização de rodovias conservadas pelo Poder Público tem natureza jurídica de taxa, condicionando a caracterização como preço público à comprovação de existência de via alternativa gratuita.`,
+        answer: `E`,
+        source: `Aulas 03–04 (ADI 800/STF, Rel. Min. Teori Zavascki)`,
+        commentary: `Errado. Na ADI 800, o Plenário do STF decidiu que o pedágio cobrado pela efetiva utilização de rodovias conservadas pelo Poder Público (CF, art. 150, V) tem natureza jurídica de preço público — não estando sujeito à legalidade estrita — e julgou irrelevante para essa qualificação a existência de via alternativa, por ausência de previsão constitucional ou legal.`
+      },
+      {
+        id: 10,
+        block: `Bloco II`,
+        topic: `Taxa vs. Preço Público · Uso Potencial`,
+        statement: `Sempre que o Poder Público pretender cobrar exação pelo mero uso potencial de um serviço público específico e divisível, o regime jurídico aplicável deverá ser obrigatoriamente o de taxa; além disso, a simples denominação legal de uma cobrança como “preço público” não vincula o intérprete se presentes os pressupostos da compulsoriedade.`,
+        answer: `C`,
+        source: `Aulas 03–04 (Luciano da Silva Amaro; Luís E. Schoueri)`,
+        commentary: `Certo. Conforme sintetizado por Luciano Amaro, a cobrança pelo mero uso potencial só se compatibiliza com o regime jurídico de taxa (embora a cobrança exclusiva pelo uso efetivo não a desnature). Ademais, o nomen juris escolhido pelo legislador não prevalece sobre os critérios materiais (sobretudo a compulsoriedade legal e a irrenunciabilidade da prestação).`
+      },
+      {
+        id: 11,
+        block: `Bloco III`,
+        topic: `Conceito de Tributo · Constitucionalização`,
+        statement: `A Constituição Federal de 1988 definiu exaustivamente em seu próprio texto o conceito de tributo, vedando ao legislador infraconstitucional — inclusive por meio de lei complementar — alterar ou atualizar os elementos que compõem essa definição.`,
+        answer: `E`,
+        source: `Aulas 05–08 (CF, art. 146, III, “a”; CTN, art. 3º)`,
+        commentary: `Errado. A Constituição Federal não definiu o que é tributo; incumbiu expressamente à lei complementar a tarefa de estabelecer normas gerais sobre a definição de tributo e suas espécies (art. 146, III, “a”). Assim, o conceito do art. 3º do CTN não ganhou dicção constitucional imutável, podendo ser atualizado pelo legislador complementar, desde que mantidos os traços gerais pressupostos pela Carta.`
+      },
+      {
+        id: 12,
+        block: `Bloco III`,
+        topic: `Conceito de Tributo · Prestação Pecuniária`,
+        statement: `A expressão “em moeda ou cujo valor nela se possa exprimir”, constante do art. 3º do CTN, autoriza que a União institua tributos exigíveis in natura no Brasil, como a entrega direta de parte da produção agrícola pelo contribuinte.`,
+        answer: `E`,
+        source: `Aulas 05–08 (CTN, art. 3º e art. 162)`,
+        commentary: `Errado. No ordenamento brasileiro, o tributo é estritamente uma prestação pecuniária (em dinheiro), excluindo deveres pessoais (como serviço militar) e entregas de mercadorias in natura (diferentemente de ordenamentos como o mexicano). A cláusula “ou cujo valor nela se possa exprimir” refere-se a meios instrumentais expressos em moeda, como selos ou estampilhas adquiridos com dinheiro (art. 162 do CTN).`
+      },
+      {
+        id: 13,
+        block: `Bloco III`,
+        topic: `Conceito de Tributo · Ato Ilícito`,
+        statement: `Embora o tributo não possa constituir sanção de ato ilícito, a ilicitude da atividade econômica exercida pelo particular não o exonera da tributação sobre a capacidade contributiva manifestada; ademais, a própria Constituição contempla excepcionalmente hipótese de tributação progressiva com caráter sancionatório.`,
+        answer: `C`,
+        source: `Aulas 05–08 (CTN, art. 3º; Constituição Federal)`,
+        commentary: `Certo. O fato gerador tributário retrata manifestação econômica de capacidade contributiva, independentemente da licitude penal ou civil da atividade subjacente, evitando conceder exoneração tributária ao infrator. Por outro lado, o próprio texto constitucional admite excepcionalmente a tributação progressiva sancionatória por descumprimento de exigência do poder público, confirmando que o conceito do art. 3º do CTN não é absoluto.`
+      },
+      {
+        id: 14,
+        block: `Bloco III`,
+        topic: `Conceito de Tributo · Legalidade`,
+        statement: `Pelo princípio da legalidade insculpido no conceito de tributo do art. 3º do CTN, a lei instituidora pode limitar-se a criar a exação e autorizar o Poder Executivo a definir, por ato infralegal, os elementos essenciais faltantes para o nascimento da obrigação tributária.`,
+        answer: `E`,
+        source: `Aulas 05–08 (Princípio da Legalidade Tributária)`,
+        commentary: `Errado. Pelo princípio da legalidade estrita, todos os elementos necessários para o surgimento da obrigação tributária devem estar previstos na própria lei. Se o legislador se omitir quanto a algum elemento essencial, não há tributo válido, sendo vedado delegar ao Poder Executivo a tarefa de completar a definição legal.`
+      },
+      {
+        id: 15,
+        block: `Bloco III`,
+        topic: `Conceito de Tributo · Atividade Vinculada`,
+        statement: `A exigência de que o tributo seja cobrado mediante atividade administrativa plenamente vinculada significa que a Administração não possui discricionariedade para dispensar o pagamento por conveniência ou razões humanitárias, mas não impede que a lei determine o recolhimento antecipado pelo sujeito passivo no lançamento por homologação.`,
+        answer: `C`,
+        source: `Aulas 05–08 (CTN, art. 3º; Lançamento por Homologação)`,
+        commentary: `Certo. A atividade plenamente vinculada proíbe o administrador de escolher se cobra, de quem cobra ou conceder dispensa sem previsão legal. Contudo, isso não é incompatível com os tributos sujeitos a lançamento por homologação, nos quais o contribuinte efetua o pagamento antecipado antes de qualquer cobrança formal da Administração.`
+      },
+      {
+        id: 16,
+        block: `Bloco IV`,
+        topic: `Classificações · Competência do DF e Parafiscalidade`,
+        statement: `Ao Distrito Federal competem cumulativamente os tributos estaduais e os municipais; já os tributos denominados parafiscais caracterizam-se hoje, no ordenamento brasileiro, por integrarem um orçamento paralelo isento do princípio da legalidade e do controle legislativo.`,
+        answer: `E`,
+        source: `Aulas 09–12 (CF, art. 155; Princípio da Unidade Orçamentária)`,
+        commentary: `Errado. A primeira parte está correta (o Distrito Federal acumula competências estaduais e municipais), mas a segunda é incorreta: embora a origem francesa da parafiscalidade remetesse a receitas fora do orçamento e sem controle legislativo, esse sentido foi superado no Brasil pelos princípios da unidade orçamentária e da legalidade tributária. Hoje, parafiscalidade refere-se apenas à delegação da capacidade de cobrança a entidade diversa do ente político.`
+      },
+      {
+        id: 17,
+        block: `Bloco IV`,
+        topic: `Classificações · Seletividade e Progressividade`,
+        statement: `Tributos seletivos são aqueles cuja alíquota varia conforme a essencialidade do produto ou operação — característica que teve sua relevância mitigada pela Emenda Constitucional nº 132/2023 ao instituir alíquotas uniformes como regra para a CBS e o IBS —, enquanto nos tributos progressivos a alíquota marginal cresce conforme aumenta a base de cálculo.`,
+        answer: `C`,
+        source: `Aulas 09–12 (EC nº 132/2023; Seletividade e Progressividade)`,
+        commentary: `Certo. A seletividade ajusta a carga conforme a essencialidade do bem ou operação, tendo perdido alcance nos tributos sobre o consumo após a EC nº 132/2023, que adotou alíquotas uniformes para CBS e IBS (ressalvadas exceções). Já na progressividade, a alíquota marginal aumenta com a elevação da base de cálculo (enquanto na regressividade ela decresce).`
+      },
+      {
+        id: 18,
+        block: `Bloco IV`,
+        topic: `Classificações · Tributos Reais e Pessoais`,
+        statement: `Os tributos pessoais levam em consideração aspectos subjetivos do contribuinte na descrição da hipótese de incidência, ao passo que os tributos reais não sofrem modificação estrutural por tais aspectos; com base nessa distinção, o Plenário do STF entendeu que, antes da EC nº 29/2000, impostos de natureza real como IPTU e ITBI não admitiam progressividade.`,
+        answer: `C`,
+        source: `Aulas 09–12 (CF, art. 145, § 1º; EC nº 29/2000; STF)`,
+        commentary: `Certo. Inspirado nessa divisão, o art. 145, § 1º, da CF determina que os impostos tenham caráter pessoal sempre que possível. O Plenário do STF firmou entendimento de que, até o advento da EC nº 29/2000, a progressividade fiscal somente era compatível com impostos pessoais, afastando-a de impostos reais como IPTU e ITBI.`
+      },
+      {
+        id: 19,
+        block: `Bloco IV`,
+        topic: `Espécies Tributárias · Critérios Intrínseco e Extrínseco`,
+        statement: `No regime da Constituição Federal de 1988, a destinação legal do produto da arrecadação permanece absolutamente irrelevante para identificar qualquer espécie tributária, bastando o exame do fato gerador previsto no art. 4º do CTN para distinguir um imposto, como o IRPJ, de uma contribuição social, como a CSLL.`,
+        answer: `E`,
+        source: `Aulas 09–12 (CTN, art. 4º; Eurico Santi; Luciano Amaro)`,
+        commentary: `Errado. O art. 4º do CTN apoiava-se apenas no critério intrínseco (vinculação ou não do fato gerador a uma atuação estatal) por partir de um rol tripartite (art. 5º). Sob a CF/1988, critérios extrínsecos — como a destinação legal e a restituibilidade — tornaram-se essenciais para definir regimes jurídicos distintos: IRPJ e CSLL têm fatos geradores semelhantes, mas regimes constitucionais diversos (anterioridade anual vs. noventena da seguridade social) em razão da destinação.`
+      },
+      {
+        id: 20,
+        block: `Bloco IV`,
+        topic: `Espécies Tributárias · Teoria Quinquipartida`,
+        statement: `De acordo com a teoria quinquipartida adotada pelo Supremo Tribunal Federal, o sistema tributário constitucional brasileiro reconhece cinco espécies tributárias — impostos, taxas, contribuições de melhoria, empréstimos compulsórios e contribuições —, sendo os empréstimos compulsórios de competência exclusiva da União e instituíveis apenas mediante lei complementar.`,
+        answer: `C`,
+        source: `Aulas 09–12 (STF, voto do Min. Carlos Velloso; CF, arts. 145, 148 e 149)`,
+        commentary: `Certo. Superando a classificação tripartite do art. 5º do CTN, o STF adotou a teoria quinquipartida (impostos, taxas, contribuições de melhoria, empréstimos compulsórios e contribuições sociais/especiais). Nos termos do art. 148 da CF, os empréstimos compulsórios são de competência privativa da União e exigem lei complementar para sua instituição.`
+      }
+    ];
+
+    const BLOCK_LABELS = {
+      'Bloco I': `Bloco I — Receitas Originárias e Derivadas`,
+      'Bloco II': `Bloco II — Taxa vs. Preço Público`,
+      'Bloco III': `Bloco III — Conceito de Tributo`,
+      'Bloco IV': `Bloco IV — Classificações e Espécies`
+    };
+
+    const appState = {
+      answers: {},
+      submitted: false,
+      topicFilter: `all`,
+      statusFilter: `all`
+    };
+
+    function createDefaultState() {
+      return {
+        answers: {},
+        submitted: false,
+        topicFilter: `all`,
+        statusFilter: `all`
+      };
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            answers: appState.answers,
+            submitted: appState.submitted,
+            topicFilter: appState.topicFilter,
+            statusFilter: appState.statusFilter
+          });
+        } catch (err) {
+          // Silently ignore persistence errors in offline preview
+        }
+      }
+    }
+
+    function computeStats() {
+      let answeredCount = 0;
+      let markedC = 0;
+      let markedE = 0;
+      let correct = 0;
+      let wrong = 0;
+      let blank = 0;
+
+      const byBlock = {
+        'Bloco I': { label: BLOCK_LABELS[`Bloco I`], correct: 0, wrong: 0, blank: 0, net: 0 },
+        'Bloco II': { label: BLOCK_LABELS[`Bloco II`], correct: 0, wrong: 0, blank: 0, net: 0 },
+        'Bloco III': { label: BLOCK_LABELS[`Bloco III`], correct: 0, wrong: 0, blank: 0, net: 0 },
+        'Bloco IV': { label: BLOCK_LABELS[`Bloco IV`], correct: 0, wrong: 0, blank: 0, net: 0 }
+      };
+
+      for (let i = 0; i < QUESTIONS.length; i += 1) {
+        const q = QUESTIONS[i];
+        const userAns = appState.answers[String(q.id)] || ``;
+        const b = byBlock[q.block];
+
+        if (userAns === `C` || userAns === `E`) {
+          answeredCount += 1;
+          if (userAns === `C`) markedC += 1;
+          if (userAns === `E`) markedE += 1;
+
+          if (userAns === q.answer) {
+            correct += 1;
+            if (b) {
+              b.correct += 1;
+              b.net += 1;
+            }
+          } else {
+            wrong += 1;
+            if (b) {
+              b.wrong += 1;
+              b.net -= 1;
+            }
+          }
+        } else {
+          blank += 1;
+          if (b) {
+            b.blank += 1;
+          }
+        }
+      }
+
+      const netScore = correct - wrong;
+      return {
+        total: QUESTIONS.length,
+        answeredCount: answeredCount,
+        markedC: markedC,
+        markedE: markedE,
+        correct: correct,
+        wrong: wrong,
+        blank: blank,
+        netScore: netScore,
+        byBlock: byBlock
+      };
+    }
+
+    function formatSigned(val) {
+      if (val > 0) return `+` + val;
+      if (val < 0) return `−` + Math.abs(val);
+      return `0`;
+    }
+
+    function updateStatusFilterOptions() {
+      const sel = document.getElementById(`status-filter`);
+      if (!sel) return;
+
+      const current = appState.statusFilter;
+      if (appState.submitted) {
+        sel.innerHTML = `
+          <option value="all">Todas as questões (20)</option>
+          <option value="correct">Acertos (+1 pt)</option>
+          <option value="wrong">Erros (&minus;1 pt)</option>
+          <option value="blank">Em branco (0 pt)</option>
+        `;
+        if ([`all`, `correct`, `wrong`, `blank`].indexOf(current) === -1) {
+          appState.statusFilter = `all`;
+        }
+      } else {
+        sel.innerHTML = `
+          <option value="all">Todas as questões (20)</option>
+          <option value="answered">Respondidas</option>
+          <option value="blank">Em branco</option>
+        `;
+        if ([`all`, `answered`, `blank`].indexOf(current) === -1) {
+          appState.statusFilter = `all`;
+        }
+      }
+      sel.value = appState.statusFilter;
+
+      const topicSel = document.getElementById(`topic-filter`);
+      if (topicSel) {
+        topicSel.value = appState.topicFilter;
+      }
+    }
+
+    function renderFigures(stats) {
+      const l1 = document.getElementById(`fig-1-label`);
+      const v1 = document.getElementById(`fig-1-value`);
+      const d1 = document.getElementById(`fig-1-delta`);
+
+      const l2 = document.getElementById(`fig-2-label`);
+      const v2 = document.getElementById(`fig-2-value`);
+      const d2 = document.getElementById(`fig-2-delta`);
+
+      const l3 = document.getElementById(`fig-3-label`);
+      const v3 = document.getElementById(`fig-3-value`);
+      const d3 = document.getElementById(`fig-3-delta`);
+
+      const l4 = document.getElementById(`fig-4-label`);
+      const v4 = document.getElementById(`fig-4-value`);
+      const d4 = document.getElementById(`fig-4-delta`);
+
+      if (!l1 || !v1 || !d1 || !l2 || !v2 || !d2 || !l3 || !v3 || !d3 || !l4 || !v4 || !d4) {
+        return;
+      }
+
+      if (!appState.submitted) {
+        l1.textContent = `Questões marcadas`;
+        v1.textContent = stats.answeredCount + ` / ` + stats.total;
+        v1.className = `figure-value`;
+        d1.textContent = stats.answeredCount === 0
+          ? `Nenhuma assertiva respondida`
+          : Math.round((stats.answeredCount / stats.total) * 100) + `% do caderno preenchido`;
+        d1.className = `figure-delta is-neutral`;
+
+        l2.textContent = `Marcadas “Certo”`;
+        v2.textContent = String(stats.markedC);
+        v2.className = `figure-value`;
+        d2.textContent = `Aguardando apuração`;
+        d2.className = `figure-delta is-neutral`;
+
+        l3.textContent = `Marcadas “Errado”`;
+        v3.textContent = String(stats.markedE);
+        v3.className = `figure-value`;
+        d3.textContent = `Aguardando apuração`;
+        d3.className = `figure-delta is-neutral`;
+
+        l4.textContent = `Em branco`;
+        v4.textContent = String(stats.blank);
+        v4.className = `figure-value`;
+        d4.textContent = `Sem penalização (0 pt)`;
+        d4.className = `figure-delta is-neutral`;
+      } else {
+        const pct = Math.round((stats.netScore / stats.total) * 100);
+
+        l1.textContent = `Pontuação Total Líquida`;
+        v1.textContent = formatSigned(stats.netScore) + ` / 20`;
+        v1.className = `figure-value ` + (stats.netScore > 0 ? `is-positive` : (stats.netScore < 0 ? `is-negative` : ``));
+        d1.textContent = `Aproveitamento líquido: ` + pct + `%`;
+        d1.className = `figure-delta ` + (stats.netScore > 0 ? `is-positive` : (stats.netScore < 0 ? `is-negative` : `is-neutral`));
+
+        l2.textContent = `Acertos (+1 pt)`;
+        v2.textContent = String(stats.correct);
+        v2.className = `figure-value is-positive`;
+        d2.textContent = `+` + stats.correct + ` pontos obtidos`;
+        d2.className = `figure-delta is-positive`;
+
+        l3.textContent = `Erros (−1 pt)`;
+        v3.textContent = String(stats.wrong);
+        v3.className = `figure-value ` + (stats.wrong > 0 ? `is-negative` : ``);
+        d3.textContent = stats.wrong > 0 ? `−` + stats.wrong + ` pontos descontados` : `Nenhuma penalização`;
+        d3.className = `figure-delta ` + (stats.wrong > 0 ? `is-negative` : `is-positive`);
+
+        l4.textContent = `Em branco (0 pt)`;
+        v4.textContent = String(stats.blank);
+        v4.className = `figure-value`;
+        d4.textContent = `Sem acréscimo nem desconto`;
+        d4.className = `figure-delta is-neutral`;
+      }
+    }
+
+    function renderDiagnosticTable(stats) {
+      const panel = document.getElementById(`diagnostic-panel`);
+      const tbody = document.getElementById(`diagnostic-tbody`);
+      const tfoot = document.getElementById(`diagnostic-tfoot`);
+      const readout = document.getElementById(`formula-readout`);
+
+      if (!panel || !tbody || !tfoot || !readout) return;
+
+      if (!appState.submitted) {
+        panel.classList.remove(`is-visible`);
+        return;
+      }
+
+      panel.classList.add(`is-visible`);
+      readout.textContent = `Cálculo oficial: (+` + stats.correct + `) − (` + stats.wrong + `) + (0 × ` + stats.blank + `) = ` + formatSigned(stats.netScore) + ` pts`;
+
+      const blockKeys = [`Bloco I`, `Bloco II`, `Bloco III`, `Bloco IV`];
+      let rowsHtml = ``;
+      for (let i = 0; i < blockKeys.length; i += 1) {
+        const key = blockKeys[i];
+        const b = stats.byBlock[key];
+        const netClass = b.net > 0 ? `cell-pos` : (b.net < 0 ? `cell-neg` : ``);
+        rowsHtml += `
+          <tr>
+            <td>${b.label}</td>
+            <td class="num cell-pos">${b.correct}</td>
+            <td class="num ${b.wrong > 0 ? `cell-neg` : ``}">${b.wrong}</td>
+            <td class="num">${b.blank}</td>
+            <td class="num ${netClass}">${formatSigned(b.net)}</td>
+          </tr>
+        `;
+      }
+      tbody.innerHTML = rowsHtml;
+
+      const totalNetClass = stats.netScore > 0 ? `cell-pos` : (stats.netScore < 0 ? `cell-neg` : ``);
+      tfoot.innerHTML = `
+        <tr>
+          <td>Total Geral (20 itens)</td>
+          <td class="num cell-pos">${stats.correct}</td>
+          <td class="num ${stats.wrong > 0 ? `cell-neg` : ``}">${stats.wrong}</td>
+          <td class="num">${stats.blank}</td>
+          <td class="num ${totalNetClass}">${formatSigned(stats.netScore)} pts</td>
+        </tr>
+      `;
+    }
+
+    function renderAnswerGrid() {
+      const grid = document.getElementById(`answer-grid`);
+      if (!grid) return;
+
+      let html = ``;
+      for (let i = 0; i < QUESTIONS.length; i += 1) {
+        const q = QUESTIONS[i];
+        const userAns = appState.answers[String(q.id)] || ``;
+        const numLabel = q.id < 10 ? `0` + q.id : String(q.id);
+        let markText = `—`;
+        let cls = `grid-cell`;
+
+        if (userAns === `C` || userAns === `E`) {
+          markText = userAns;
+          if (!appState.submitted) {
+            cls += ` is-marked`;
+          } else if (userAns === q.answer) {
+            cls += ` is-correct`;
+          } else {
+            cls += ` is-wrong`;
+          }
+        }
+
+        html += `
+          <button type="button" class="${cls}" onclick="scrollToQuestion(${q.id})" aria-label="Ir para questão ${q.id}">
+            <span>${numLabel}</span>
+            <span class="grid-cell-mark">${markText}</span>
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function questionMatchesFilters(q) {
+      if (appState.topicFilter !== `all` && q.block !== appState.topicFilter) {
+        return false;
+      }
+      const userAns = appState.answers[String(q.id)] || ``;
+      const isAnswered = userAns === `C` || userAns === `E`;
+
+      if (!appState.submitted) {
+        if (appState.statusFilter === `answered` && !isAnswered) return false;
+        if (appState.statusFilter === `blank` && isAnswered) return false;
+      } else {
+        if (appState.statusFilter === `correct` && (!isAnswered || userAns !== q.answer)) return false;
+        if (appState.statusFilter === `wrong` && (!isAnswered || userAns === q.answer)) return false;
+        if (appState.statusFilter === `blank` && isAnswered) return false;
+      }
+      return true;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-list`);
+      if (!container) return;
+
+      const filtered = QUESTIONS.filter(questionMatchesFilters);
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhuma questão corresponde aos filtros selecionados</h3>
+            <p>Não há itens que atendam simultaneamente ao bloco temático e à situação escolhida. Limpe os filtros para visualizar todo o simulado.</p>
+            <button type="button" class="btn-secondary" style="width: auto;" onclick="clearFilters()">Exibir todas as 20 questões</button>
+          </div>
+        `;
+        return;
+      }
+
+      let html = ``;
+      for (let i = 0; i < filtered.length; i += 1) {
+        const q = filtered[i];
+        const userAns = appState.answers[String(q.id)] || ``;
+        const numLabel = q.id < 10 ? `0` + q.id : String(q.id);
+
+        let cardCls = `question-card`;
+        let statusHtml = ``;
+        let commentaryHtml = ``;
+
+        if (!appState.submitted) {
+          if (userAns === `C`) {
+            statusHtml = `<span class="status-stamp is-marked">Marcada: Certo</span>`;
+          } else if (userAns === `E`) {
+            statusHtml = `<span class="status-stamp is-marked">Marcada: Errado</span>`;
+          } else {
+            statusHtml = `<span class="status-stamp is-pending">Em branco (0 pt)</span>`;
+          }
+        } else {
+          if (!userAns) {
+            statusHtml = `<span class="status-stamp is-blank">Em branco &middot; 0 pt</span>`;
+          } else if (userAns === q.answer) {
+            cardCls += ` state-correct`;
+            statusHtml = `<span class="status-stamp is-correct">Acerto &middot; +1 pt</span>`;
+          } else {
+            cardCls += ` state-wrong`;
+            statusHtml = `<span class="status-stamp is-wrong">Erro &middot; &minus;1 pt</span>`;
+          }
+
+          const gabaritoLabel = q.answer === `C` ? `Certo` : `Errado`;
+          const userLabel = userAns === `C` ? `Certo` : (userAns === `E` ? `Errado` : `Em branco`);
+          const boxCls = !userAns
+            ? `commentary-box`
+            : (userAns === q.answer ? `commentary-box is-correct` : `commentary-box is-wrong`);
+
+          commentaryHtml = `
+            <div class="${boxCls}">
+              <div class="commentary-header">
+                <span class="commentary-verdict">Gabarito Oficial: ${gabaritoLabel} &middot; Sua resposta: ${userLabel}</span>
+                <span class="commentary-source">${q.source}</span>
+              </div>
+              <p class="commentary-text">${q.commentary}</p>
+            </div>
+          `;
+        }
+
+        let btnCertoCls = `choice-btn`;
+        let btnErradoCls = `choice-btn`;
+        let btnClearCls = `choice-btn is-clear`;
+
+        if (!appState.submitted) {
+          if (userAns === `C`) btnCertoCls += ` is-selected`;
+          if (userAns === `E`) btnErradoCls += ` is-selected`;
+          if (!userAns) btnClearCls += ` is-active-blank`;
+        } else {
+          if (q.answer === `C`) {
+            btnCertoCls += ` eval-correct-choice`;
+          } else if (userAns === `C` && q.answer !== `C`) {
+            btnCertoCls += ` eval-wrong-choice`;
+          }
+          if (q.answer === `E`) {
+            btnErradoCls += ` eval-correct-choice`;
+          } else if (userAns === `E` && q.answer !== `E`) {
+            btnErradoCls += ` eval-wrong-choice`;
+          }
+          if (!userAns) {
+            btnClearCls += ` is-active-blank`;
+          }
+        }
+
+        const disabledAttr = appState.submitted ? `disabled` : ``;
+
+        html += `
+          <article class="${cardCls}" id="question-${q.id}">
+            <div class="question-meta">
+              <div class="question-id-group">
+                <span class="question-number">Questão ${numLabel}</span>
+                <span class="stamp-tag">${q.topic}</span>
+              </div>
+              ${statusHtml}
+            </div>
+            <p class="question-statement">${q.statement}</p>
+            <div class="answer-actions" role="group" aria-label="Opções da questão ${q.id}">
+              <button type="button" class="${btnCertoCls}" ${disabledAttr} onclick="selectAnswer(${q.id}, 'C')">
+                <i data-lucide="check" class="icon-sm" aria-hidden="true"></i>
+                <span>Certo</span>
+              </button>
+              <button type="button" class="${btnErradoCls}" ${disabledAttr} onclick="selectAnswer(${q.id}, 'E')">
+                <i data-lucide="x" class="icon-sm" aria-hidden="true"></i>
+                <span>Errado</span>
+              </button>
+              <button type="button" class="${btnClearCls}" ${disabledAttr} onclick="selectAnswer(${q.id}, '')">
+                <i data-lucide="minus-circle" class="icon-sm" aria-hidden="true"></i>
+                <span>Deixar em Branco / Limpar</span>
+              </button>
+            </div>
+            ${commentaryHtml}
+          </article>
+        `;
+      }
+
+      container.innerHTML = html;
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderControlPanel() {
+      const submitBtn = document.getElementById(`btn-submit`);
+      const submitLabel = document.getElementById(`btn-submit-label`);
+      const exportBtn = document.getElementById(`btn-export`);
+      const sectionKicker = document.getElementById(`section-kicker`);
+      const sectionTitle = document.getElementById(`section-title`);
+      const panelSubtitle = document.getElementById(`panel-subtitle`);
+
+      if (submitLabel) {
+        submitLabel.textContent = appState.submitted
+          ? `Reabrir Prova para Editar Respostas`
+          : `Finalizar Simulado e Calcular Nota`;
+      }
+      if (submitBtn) {
+        submitBtn.className = appState.submitted ? `btn-secondary` : `btn-primary`;
+      }
+      if (exportBtn) {
+        exportBtn.style.display = appState.submitted ? `inline-flex` : `none`;
+      }
+      if (sectionKicker) {
+        sectionKicker.textContent = appState.submitted
+          ? `Resultado Apurado · Gabarito Comentado`
+          : `Prova Objetiva · 20 Assertivas`;
+      }
+      if (sectionTitle) {
+        sectionTitle.textContent = appState.submitted
+          ? `Conferência de desempenho e comentários`
+          : `Julgue os itens a seguir como Certo ou Errado`;
+      }
+      if (panelSubtitle) {
+        panelSubtitle.textContent = appState.submitted
+          ? `Simulado encerrado. Clique em qualquer questão para revisar o gabarito comentado.`
+          : `Clique em qualquer número para navegar até o item. Itens sem marcação valem 0 ponto na apuração final.`;
+      }
+    }
+
+    function renderAll() {
+      const stats = computeStats();
+      updateStatusFilterOptions();
+      renderFigures(stats);
+      renderDiagnosticTable(stats);
+      renderAnswerGrid();
+      renderControlPanel();
+      renderQuestions();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function selectAnswer(questionId, value) {
+      if (appState.submitted) return;
+      const key = String(questionId);
+      if (value === `C` || value === `E`) {
+        appState.answers[key] = value;
+      } else {
+        delete appState.answers[key];
+      }
+      disarmResetButton();
+      const msg = document.getElementById(`action-status-msg`);
+      if (msg) msg.textContent = ``;
+      renderAll();
+      persistState();
+    }
+
+    function submitExam() {
+      disarmResetButton();
+      appState.submitted = !appState.submitted;
+      appState.statusFilter = `all`;
+      const msg = document.getElementById(`action-status-msg`);
+      if (msg) {
+        if (appState.submitted) {
+          const stats = computeStats();
+          msg.textContent = `Simulado finalizado: nota líquida de ` + formatSigned(stats.netScore) + ` pontos (` + stats.correct + ` acertos, ` + stats.wrong + ` erros, ` + stats.blank + ` em branco).`;
+        } else {
+          msg.textContent = `Prova reaberta para edição das marcações.`;
+        }
+      }
+      renderAll();
+      persistState();
+      if (appState.submitted) {
+        const fig = document.getElementById(`figures-band`);
+        if (fig) fig.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function disarmResetButton() {
+      const resetBtn = document.getElementById(`btn-reset`);
+      const resetLabel = document.getElementById(`btn-reset-label`);
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.classList.remove(`is-armed`);
+      }
+      if (resetLabel) {
+        resetLabel.textContent = `Limpar e Reiniciar Simulado`;
+      }
+    }
+
+    function handleResetClick(btn) {
+      const msg = document.getElementById(`action-status-msg`);
+      const resetLabel = document.getElementById(`btn-reset-label`);
+      if (!btn) return;
+
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`is-armed`);
+        if (resetLabel) resetLabel.textContent = `Confirmar: Apagar Todas as Respostas`;
+        if (msg) msg.textContent = `Clique novamente no botão acima para zerar todas as marcações.`;
+        return;
+      }
+
+      const fresh = createDefaultState();
+      appState.answers = fresh.answers;
+      appState.submitted = fresh.submitted;
+      appState.topicFilter = fresh.topicFilter;
+      appState.statusFilter = fresh.statusFilter;
+
+      disarmResetButton();
+      if (msg) msg.textContent = `Simulado reiniciado. Todas as 20 questões voltaram para “Em branco”.`;
+      renderAll();
+      persistState();
+    }
+
+    function setTopicFilter(val) {
+      appState.topicFilter = val || `all`;
+      renderAll();
+      persistState();
+    }
+
+    function setStatusFilter(val) {
+      appState.statusFilter = val || `all`;
+      renderAll();
+      persistState();
+    }
+
+    function clearFilters() {
+      appState.topicFilter = `all`;
+      appState.statusFilter = `all`;
+      renderAll();
+      persistState();
+    }
+
+    function scrollToQuestion(id) {
+      const el = document.getElementById(`question-` + id);
+      if (el) {
+        el.scrollIntoView({ behavior: `smooth`, block: `start` });
+        return;
+      }
+      // If currently filtered out, reset filters first so user reaches the item
+      appState.topicFilter = `all`;
+      appState.statusFilter = `all`;
+      renderAll();
+      persistState();
+      const targetAfterReset = document.getElementById(`question-` + id);
+      if (targetAfterReset) {
+        targetAfterReset.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function exportResults() {
+      const stats = computeStats();
+      const lines = [
+        `SIMULADO CESPE/CEBRASPE — DIREITO FINANCEIRO E DIREITO TRIBUTÁRIO`,
+        `====================================================================`,
+        `Regra Oficial: +1 Acerto | -1 Erro | 0 Em Branco`,
+        `Pontuação Líquida Total: ` + formatSigned(stats.netScore) + ` / 20`,
+        `Acertos (+1): ` + stats.correct + ` | Erros (-1): ` + stats.wrong + ` | Em Branco (0): ` + stats.blank,
+        ``,
+        `GABARITO COMENTADO`,
+        `--------------------------------------------------------------------`
+      ];
+
+      for (let i = 0; i < QUESTIONS.length; i += 1) {
+        const q = QUESTIONS[i];
+        const userAns = appState.answers[String(q.id)] || ``;
+        const userText = userAns === `C` ? `Certo` : (userAns === `E` ? `Errado` : `Em branco`);
+        const gabText = q.answer === `C` ? `Certo` : `Errado`;
+        const outcome = !userAns ? `0 pt` : (userAns === q.answer ? `+1 pt (Acerto)` : `-1 pt (Erro)`);
+
+        lines.push(`Questão ` + q.id + ` [` + q.topic + `] — ` + outcome);
+        lines.push(`Assertiva: ` + q.statement);
+        lines.push(`Sua resposta: ` + userText + ` | Gabarito oficial: ` + gabText);
+        lines.push(`Comentário (` + q.source + `): ` + q.commentary);
+        lines.push(``);
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `resultado_simulado_cespe_tributario.txt`
+        });
+      }
+      const msg = document.getElementById(`action-status-msg`);
+      if (msg) msg.textContent = `Arquivo de resultado e gabarito comentado gerado.`;
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.answers && typeof saved.answers === `object`) {
+              appState.answers = saved.answers;
+            }
+            if (typeof saved.submitted === `boolean`) {
+              appState.submitted = saved.submitted;
+            }
+            if (typeof saved.topicFilter === `string`) {
+              appState.topicFilter = saved.topicFilter;
+            }
+            if (typeof saved.statusFilter === `string`) {
+              appState.statusFilter = saved.statusFilter;
+            }
+          }
+        } catch (err) {
+          // Proceed with fresh default state
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
